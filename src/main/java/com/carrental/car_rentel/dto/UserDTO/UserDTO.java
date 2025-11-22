@@ -14,6 +14,8 @@ public class UserDTO {
     private String prenom;
     private String telephone;
     private String role;
+    private boolean enabled;
+
 
 
 }

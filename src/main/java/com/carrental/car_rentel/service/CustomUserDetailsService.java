@@ -28,7 +28,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         );
     }
     private Collection<? extends GrantedAuthority> getAuthorities(User user){
-        return  Collections.singletonList(new SimpleGrantedAuthority("ROLE_"+user.getRole()));
+        return   Collections.singletonList(new SimpleGrantedAuthority("ROLE_"+user.getRole()));
 
     }
 

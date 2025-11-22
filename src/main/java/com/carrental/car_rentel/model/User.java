@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -19,6 +21,17 @@ public class User {
     private String nom;
     private String prenom;
     private String telephone;
+
+    private boolean enabled = false;
+
+    private String activationToken;
+    @Column(name = "token_verification_expiry_date")
+    private LocalDateTime verificationTokenExpiryDate;
+
+    private String resetToken;
+    @Column(name = "token_reset_expiry_date")
+    private LocalDateTime resetTokenExpiryDate;
+
 
 
     @Column(unique = true)

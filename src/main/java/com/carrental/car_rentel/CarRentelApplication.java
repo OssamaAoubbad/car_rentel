@@ -1,4 +1,5 @@
 package com.carrental.car_rentel;
+import com.carrental.car_rentel.repository.UserRepository;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.SignatureAlgorithm;
 import javax.crypto.SecretKey;
@@ -9,25 +10,25 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @SpringBootApplication
 public class CarRentelApplication implements CommandLineRunner {
     @Autowired
-    private JWTUtil jwtUtil ;
+    private UserRepository userRepository ;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
     @Override
     public void run(String... args) throws Exception {
 
         User user=new User();
-        user.setUsername("ossama aoubbaf");
-        user.setPassword("Rajawac12@");
+        user.setUsername("oussamaaoubbad@gmail.com");
+        user.setPassword(passwordEncoder.encode("Rajawac12") );
         user.setRole("ADMIN_ROLE");
+        User usersaved=userRepository.save(user);
+        System.out.println(usersaved);
 
-        String token = jwtUtil.generateToken(user.getUsername());
-        System.out.println(token);
-        String usernameFromToken= jwtUtil.extractUsername(token);
-        System.out.println("user name from token "+usernameFromToken);
-        if(jwtUtil.validateToken(token)) System.out.println("token valide");
-        else System.out.println("token invalide");
+
 
 
  /*
